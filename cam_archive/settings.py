@@ -162,7 +162,7 @@ SOCIALACCOUNT_PROVIDERS = {
         "APPS": [
             {
                 "provider_id": "authelia",
-                "name": "Authelia",
+                "name": "Authelia SSO",
                 "client_id": "cam-archive",
                 "secret": "OTZy0gxEDn64V4JmdaOaQalf4H7y5Cv2mvmcuChhNnXC6L37",
                 "settings": {

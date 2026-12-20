@@ -1,6 +1,6 @@
 {% extends "account/base_entrance.html" %}
 {% load i18n %}
-{% load allauth account socialaccount %}
+{% load allauth account socialaccount bootstrap_icons %}
 {% block head_title %}
     {% trans "Sign In" %}
 {% endblock head_title %}
@@ -66,7 +66,7 @@
                 <form method="post" action="{{ href }}" class="d-grid mb-2">
                     {% csrf_token %}
                     {% element button type="submit" tags="prominent,outline,primary" %}
-                        🔐 Mit {{ provider.name }} anmelden
+                    {% bs_icon 'person-lock' %} Mit {{ provider.name }} anmelden
                     {% endelement %}
                 </form>
             {% endfor %}
