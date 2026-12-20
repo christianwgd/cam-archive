@@ -3,8 +3,6 @@
 import sys
 from pathlib import Path
 
-import ldap
-
 # turn warnings into exception...
 # import warnings
 # warnings.filterwarnings(
@@ -12,7 +10,6 @@ import ldap
 #     RuntimeWarning, r'django\.db\.models\.fields')
 # Build paths inside the project like this: os.path.join(BASE_DIR, ...)
 from django.contrib import messages
-from django_auth_ldap.config import GroupOfNamesType, LDAPSearch
 
 BASE_DIR = Path(Path(Path(__file__).resolve()).parent).parent
 PROJECT_APP_PATH = Path(Path(__file__).resolve()).parent
@@ -99,7 +96,6 @@ MIDDLEWARE = [
 ]
 
 AUTHENTICATION_BACKENDS = [
-    "django_auth_ldap.backend.LDAPBackend",
     "django.contrib.auth.backends.ModelBackend",
     "allauth.account.auth_backends.AuthenticationBackend",
 ]
@@ -121,6 +117,8 @@ INSTALLED_APPS = [
     "allauth",
     "allauth.account",
     "allauth.mfa",
+    "allauth.socialaccount",
+    "allauth.socialaccount.providers.openid_connect",
     "video",
     "camera",
     "django_filters",
@@ -157,60 +155,28 @@ MESSAGE_TAGS = {
 API_TOKEN = "&ft9o6r+9rc8l%&u#!3n(d&&g(f^fg74y)^d#(fx0i+@as-atf"  # noqa: S105
 
 #################
-# LDAP SETTINGS #
+# OIDC SETTINGS #
 #################
-
-# AUTH_LDAP_BIND_DN = "uid=django-agent,ou=people,dc=wgdsrv,dc=local"
-# AUTH_LDAP_BIND_PASSWORD = 'phlebotinum'
-
-# AUTH_LDAP_USER_SEARCH = LDAPSearch(
-#     "ou=people,dc=wgdsrv,dc=local",
-#     ldap.SCOPE_SUBTREE,
-#     "(uid=%(user)s)",
-# )
-
-AUTH_LDAP_USER_DN_TEMPLATE = (
-    "uid=%(user)s,ou=people,dc=wgdsrv,dc=local"
-)
-
-# Set up the basic group parameters.
-AUTH_LDAP_GROUP_SEARCH = LDAPSearch(
-    "ou=groups,dc=wgdsrv,dc=local",
-    ldap.SCOPE_SUBTREE,
-    "(objectClass=groupOfUniqueNames)",
-)
-AUTH_LDAP_GROUP_TYPE = GroupOfNamesType(name_attr="cn")
-
-# Simple group restrictions
-AUTH_LDAP_REQUIRE_GROUP = (
-    "cn=wgdnet_user,ou=groups,dc=wgdsrv,dc=local"
-)
-# AUTH_LDAP_DENY_GROUP = 'cn=disabled,ou=django,ou=groups,dc=example,dc=com'
-
-# Populate the Django user from the LDAP directory.
-AUTH_LDAP_USER_ATTR_MAP = {
-    "first_name": "givenName",
-    "last_name": "sn",
-    "email": "mail",
+SOCIALACCOUNT_PROVIDERS = {
+    "openid_connect": {
+        "APPS": [
+            {
+                "provider_id": "authelia",
+                "name": "Authelia",
+                "client_id": "cam-archive",
+                "secret": "OTZy0gxEDn64V4JmdaOaQalf4H7y5Cv2mvmcuChhNnXC6L37",
+                "settings": {
+                    "server_url": "https://auth.wgdnet.de",
+                    "token_auth_method": "client_secret_basic",
+                },
+            },
+        ],
+    },
 }
 
-# AUTH_LDAP_USER_FLAGS_BY_GROUP = {
-#     'is_active': 'cn=active,ou=django,ou=groups,dc=example,dc=com',
-#     'is_staff': 'cn=staff,ou=django,ou=groups,dc=example,dc=com',
-#     'is_superuser': 'cn=superuser,ou=django,ou=groups,dc=example,dc=com',
-# }
-
-AUTH_LDAP_BIND_AS_AUTHENTICATING_USER = True
-
-# This is the default, but I like to be explicit.
-AUTH_LDAP_ALWAYS_UPDATE_USER = True
-
-# Use LDAP group membership to calculate group permissions.
-# AUTH_LDAP_FIND_GROUP_PERMS = True
-
-# Cache distinguished names and group memberships for an hour to minimize
-# LDAP traffic.
-AUTH_LDAP_CACHE_TIMEOUT = 3600
+SOCIALACCOUNT_EMAIL_AUTHENTICATION = True
+SOCIALACCOUNT_EMAIL_AUTHENTICATION_AUTO_CONNECT = True
+SOCIALACCOUNT_AUTO_SIGNUP = False
 
 ##################
 # LOCAL SETTINGS #
