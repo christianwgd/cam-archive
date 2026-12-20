@@ -3,8 +3,6 @@
 import sys
 from pathlib import Path
 
-import ldap
-
 # turn warnings into exception...
 # import warnings
 # warnings.filterwarnings(
@@ -12,7 +10,6 @@ import ldap
 #     RuntimeWarning, r'django\.db\.models\.fields')
 # Build paths inside the project like this: os.path.join(BASE_DIR, ...)
 from django.contrib import messages
-from django_auth_ldap.config import GroupOfNamesType, LDAPSearch
 
 BASE_DIR = Path(Path(Path(__file__).resolve()).parent).parent
 PROJECT_APP_PATH = Path(Path(__file__).resolve()).parent
@@ -172,10 +169,10 @@ SOCIALACCOUNT_PROVIDERS = {
                 "settings": {
                     "server_url": "https://auth.wgdnet.de",
                     "token_auth_method": "client_secret_basic",
-                }
-            }
-        ]
-    }
+                },
+            },
+        ],
+    },
 }
 
 SOCIALACCOUNT_EMAIL_AUTHENTICATION = True
