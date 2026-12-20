@@ -96,7 +96,6 @@ MIDDLEWARE = [
 ]
 
 AUTHENTICATION_BACKENDS = [
-    "django_auth_ldap.backend.LDAPBackend",
     "django.contrib.auth.backends.ModelBackend",
     "allauth.account.auth_backends.AuthenticationBackend",
 ]
@@ -178,62 +177,6 @@ SOCIALACCOUNT_PROVIDERS = {
 SOCIALACCOUNT_EMAIL_AUTHENTICATION = True
 SOCIALACCOUNT_EMAIL_AUTHENTICATION_AUTO_CONNECT = True
 SOCIALACCOUNT_AUTO_SIGNUP = False
-
-#################
-# LDAP SETTINGS #
-#################
-
-# AUTH_LDAP_BIND_DN = "uid=django-agent,ou=people,dc=wgdsrv,dc=local"
-# AUTH_LDAP_BIND_PASSWORD = 'phlebotinum'
-
-# AUTH_LDAP_USER_SEARCH = LDAPSearch(
-#     "ou=people,dc=wgdsrv,dc=local",
-#     ldap.SCOPE_SUBTREE,
-#     "(uid=%(user)s)",
-# )
-
-# AUTH_LDAP_USER_DN_TEMPLATE = (
-#     "uid=%(user)s,ou=people,dc=wgdsrv,dc=local"
-# )
-#
-# # Set up the basic group parameters.
-# AUTH_LDAP_GROUP_SEARCH = LDAPSearch(
-#     "ou=groups,dc=wgdsrv,dc=local",
-#     ldap.SCOPE_SUBTREE,
-#     "(objectClass=groupOfUniqueNames)",
-# )
-# AUTH_LDAP_GROUP_TYPE = GroupOfNamesType(name_attr="cn")
-#
-# # Simple group restrictions
-# AUTH_LDAP_REQUIRE_GROUP = (
-#     "cn=wgdnet_user,ou=groups,dc=wgdsrv,dc=local"
-# )
-# # AUTH_LDAP_DENY_GROUP = 'cn=disabled,ou=django,ou=groups,dc=example,dc=com'
-#
-# # Populate the Django user from the LDAP directory.
-# AUTH_LDAP_USER_ATTR_MAP = {
-#     "first_name": "givenName",
-#     "last_name": "sn",
-#     "email": "mail",
-# }
-
-# AUTH_LDAP_USER_FLAGS_BY_GROUP = {
-#     'is_active': 'cn=active,ou=django,ou=groups,dc=example,dc=com',
-#     'is_staff': 'cn=staff,ou=django,ou=groups,dc=example,dc=com',
-#     'is_superuser': 'cn=superuser,ou=django,ou=groups,dc=example,dc=com',
-# }
-
-# AUTH_LDAP_BIND_AS_AUTHENTICATING_USER = True
-#
-# # This is the default, but I like to be explicit.
-# AUTH_LDAP_ALWAYS_UPDATE_USER = True
-
-# Use LDAP group membership to calculate group permissions.
-# AUTH_LDAP_FIND_GROUP_PERMS = True
-
-# Cache distinguished names and group memberships for an hour to minimize
-# LDAP traffic.
-# AUTH_LDAP_CACHE_TIMEOUT = 3600
 
 ##################
 # LOCAL SETTINGS #
