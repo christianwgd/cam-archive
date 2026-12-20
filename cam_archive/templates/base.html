@@ -78,14 +78,6 @@
                                 {% trans 'Log out' %}
                             </button>
                         </form>
-                        <a class="dropdown-item" href="{% url 'account_set_password' %}">
-                            {% bs_icon 'key' %}
-                            {% trans 'Password change' %}
-                        </a>
-                        <a class="dropdown-item" href="{% url 'mfa_index' %}">
-                            {% bs_icon 'person-fill-gear' %}
-                            {% trans 'Two factor authentication' %}
-                        </a>
                         {% if user.is_superuser %}
                         <div class="dropdown-divider"></div>
                         <a class="dropdown-item" href="{% url 'admin:index' %}">
